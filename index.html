@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Психологическая практика — Бережные онлайн-сессии</title>
+  <meta name="description" content="Бережные поддерживающие онлайн-сессии со студенткой-психологом. Безопасное пространство без оценок для ясности, спокойствия и внутренней опоры." />
+
+  <!-- Шрифты с полной поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Деликатный зимний фон (отключается в site-config.js) -->
+  <canvas id="winter-canvas" class="winter-canvas" aria-hidden="true"></canvas>
+
+  <!-- Новогодняя подарочная открытка-сюрприз -->
+  <div id="gift-overlay" class="gift-overlay" role="dialog" aria-modal="true" aria-labelledby="gift-title" hidden>
+    <div class="gift-card">
+      <div class="gift-card__spark" aria-hidden="true">✦</div>
+      <p id="gift-eyebrow" class="gift-card__eyebrow">Новогодний подарок · 2027</p>
+      <h2 id="gift-title" class="gift-card__title">С Новым годом, Даша ✨</h2>
+      <p id="gift-message" class="gift-card__message"></p>
+      <p id="gift-signature" class="gift-card__signature"></p>
+      <button id="gift-enter-btn" class="btn btn--primary btn--lg gift-card__btn" type="button">
+        <span id="gift-btn-text">Открыть мой сайт</span>
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Навигация -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span class="brand__name" data-bind="brandLabel">Даша · Психология</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#compass">Компас состояния</a>
+        <a href="#about">Обо мне</a>
+        <a href="#scope">Запросы</a>
+        <a href="#formats">Форматы</a>
+        <a href="#journal">Заметки</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="snow-toggle" class="icon-pill" type="button" title="Переключить зимний снег" aria-label="Переключить зимний снег" hidden>
+          <span aria-hidden="true">❄</span>
+        </button>
+        <a href="#booking" class="btn btn--soft btn--sm">Записаться</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#compass">Компас состояния</a>
+      <a href="#breathing">Минута тишины</a>
+      <a href="#about">Обо мне и этике</a>
+      <a href="#scope">С чем работаю</a>
+      <a href="#formats">Форматы и цены</a>
+      <a href="#journal">Заметки</a>
+      <a href="#faq">Частые вопросы</a>
+      <a href="#booking" class="btn btn--primary mobile-nav__cta">Записаться на знакомство</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badges">
+            <span class="pill pill--sage" data-bind="roleBadge">Студентка-психолог · Бережная практика</span>
+            <span class="pill pill--gold" id="seasonal-pill" hidden></span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-bind="heroTitle1">Пространство, где</span>
+            <em data-bind="heroTitleAccent">не нужно казаться</em>
+            <span data-bind="heroTitle2">сильнее, чем ты есть</span>
+          </h1>
+
+          <p class="hero-subtitle" data-bind="heroSubtitle">
+            Я учусь на психолога и веду бережные поддерживающие онлайн-сессии.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#booking" class="btn btn--primary btn--lg">
+              <span data-bind="heroPrimaryCta">Записаться на знакомство</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#compass" class="btn btn--ghost btn--lg" data-bind="heroSecondaryCta">
+              Попробовать компас состояния
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="trust-item__dot" aria-hidden="true"></span>
+              <span>Конфиденциально</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-item__dot" aria-hidden="true"></span>
+              <span>15 мин знакомства бесплатно</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-item__dot" aria-hidden="true"></span>
+              <span data-bind="city">Днепр · Онлайн по всему миру</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal--delay">
+          <div class="hero-frame">
+            <img id="hero-image" src="assets/hero-space.jpg" alt="Уютное светлое пространство для спокойного разговора" loading="eager" />
+            <div class="hero-floating-card">
+              <span class="hero-floating-card__eyebrow">Честный формат</span>
+              <p class="hero-floating-card__text" data-bind="ageNote">18 лет · Студентка психологии ДДУВС</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ИНТЕРАКТИВНЫЙ КОМПАС СОСТОЯНИЯ -->
+    <section class="section section--tinted" id="compass">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Интерактивный чек-ин</p>
+          <h2 class="section-title">Как ты чувствуешь себя <em>прямо сейчас</em>?</h2>
+          <p class="section-lead">
+            Необязательно приходить на встречу с идеально сформулированным запросом. Выбери состояние, которое ближе всего сегодня — и посмотри, с чего можно начать.
+          </p>
+        </div>
+
+        <div class="compass-shell reveal">
+          <div class="compass-chips" id="compass-chips" role="tablist" aria-label="Выберите текущее состояние">
+            <!-- Генерируется из app.js -->
+          </div>
+
+          <div class="compass-panel" id="compass-panel" role="tabpanel" aria-live="polite">
+            <div class="compass-panel__top">
+              <span class="compass-panel__tag" id="compass-tag"></span>
+              <h3 class="compass-panel__title" id="compass-title"></h3>
+              <p class="compass-panel__validation" id="compass-validation"></p>
+            </div>
+
+            <div class="compass-panel__grid">
+              <div class="compass-box">
+                <span class="compass-box__label">Микро-практика на 1 минуту</span>
+                <p id="compass-practice"></p>
+              </div>
+              <div class="compass-box compass-box--accent">
+                <span class="compass-box__label">Что мы можем сделать на сессии</span>
+                <p id="compass-session"></p>
+              </div>
+            </div>
+
+            <div class="compass-panel__footer">
+              <button id="compass-book-btn" class="btn btn--primary" type="button">
+                Обсудить это на встрече
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+              <a href="#breathing" class="text-link">Или сделать паузу и подышать 1 минуту</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ОБО МНЕ И ПРОФЕССИОНАЛЬНОЙ ЧЕСТНОСТИ -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-photo-card">
+            <img id="about-image" src="assets/about-still-life.jpg" alt="Атмосфера бережного диалога и тепла" loading="lazy" />
+          </div>
+          <p class="about-caption" data-bind="aboutImageCaption">Тёплое пространство, где можно выдохнуть и быть собой</p>
+
+          <div class="about-meta-card">
+            <div class="about-meta-row">
+              <span class="about-meta-label">Специалист</span>
+              <span class="about-meta-value" data-bind="fullName">Даша</span>
+            </div>
+            <div class="about-meta-row">
+              <span class="about-meta-label">Статус</span>
+              <span class="about-meta-value" data-bind="university">Студентка ДДУВС (Днепр), направление «Психология»</span>
+            </div>
+            <div class="about-meta-row">
+              <span class="about-meta-label">Подход</span>
+              <span class="about-meta-value" data-bind="approach">Гуманистический и бережный интегративный подход</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal reveal--delay">
+          <p class="eyebrow" data-bind="aboutEyebrow">Обо мне и честности</p>
+          <h2 class="section-title" data-bind="aboutTitle">Почему я открыто говорю, что ещё учусь</h2>
+          <p class="about-lead" data-bind="aboutLead"></p>
+          <div id="about-paragraphs" class="about-paragraphs"></div>
+
+          <div id="about-pillars" class="pillars-grid">
+            <!-- Генерируется из site-config.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. МИНУТА ТИШИНЫ (ДЫХАТЕЛЬНАЯ ПРАКТИКА 4-4-6) -->
+    <section class="section section--deep" id="breathing">
+      <div class="container breathing-grid">
+        <div class="breathing-copy reveal">
+          <p class="eyebrow eyebrow--light">Маленькая опора прямо здесь</p>
+          <h2 class="section-title section-title--light">Минута <em>тишины</em> для нервной системы</h2>
+          <p class="breathing-text">
+            Когда мысли бегут слишком быстро, удлинённый выдох мягко подсказывает телу, что оно в безопасности. Попробуй три спокойных цикла по ритму <strong>4 — 4 — 6</strong> прямо сейчас.
+          </p>
+          <div class="breathing-controls">
+            <button id="breath-toggle" class="btn btn--light btn--lg" type="button">
+              Начать практику
+            </button>
+            <span id="breath-cycles" class="breathing-cycles" aria-live="polite">0 из 3 циклов</span>
+          </div>
+          <p id="breath-note" class="breathing-note">
+            Сядь удобно, опусти плечи и просто следуй за светом круга.
+          </p>
+        </div>
+
+        <div class="breathing-stage reveal reveal--delay">
+          <div class="breath-orb-wrap">
+            <div class="breath-ring breath-ring--outer" aria-hidden="true"></div>
+            <div class="breath-ring breath-ring--mid" aria-hidden="true"></div>
+            <div id="breath-orb" class="breath-orb" data-phase="idle">
+              <span id="breath-phase-label" class="breath-orb__label">Готово</span>
+              <span id="breath-count" class="breath-orb__count">4 · 4 · 6</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. С ЧЕМ Я РАБОТАЮ / ГРАНИЦЫ ПРАКТИКИ -->
+    <section class="section" id="scope">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Этика и бережные границы</p>
+          <h2 class="section-title">С чем можно прийти, <em>а где нужен другой специалист</em></h2>
+          <p class="section-lead">
+            Хорошая помощь начинается с честности о своих компетенциях. Вот темы, в которых я могу быть тебе полезной опорой, и состояния, с которыми я направляю к клиническим специалистам.
+          </p>
+        </div>
+
+        <div class="scope-grid">
+          <article class="scope-card scope-card--yes reveal">
+            <div class="scope-card__head">
+              <span class="scope-icon scope-icon--yes" aria-hidden="true">✓</span>
+              <h3>С чем я работаю</h3>
+            </div>
+            <ul id="scope-can-list" class="scope-list"></ul>
+          </article>
+
+          <article class="scope-card scope-card--no reveal reveal--delay">
+            <div class="scope-card__head">
+              <span class="scope-icon scope-icon--no" aria-hidden="true">!</span>
+              <h3>Границы моей практики</h3>
+            </div>
+            <ul id="scope-no-list" class="scope-list"></ul>
+            <p class="scope-card__note" data-bind="boundaryNote"></p>
+          </article>
+        </div>
+
+        <aside class="crisis-banner reveal" aria-label="Контакты экстренной помощи">
+          <div class="crisis-banner__content">
+            <strong>Если прямо сейчас невыносимо тяжело или есть риск причинить себе вред:</strong>
+            <span>пожалуйста, обратись за бесплатной анонимной экстренной помощью. В Украине круглосуточно работают линия психологической поддержки Lifeline Ukraine <a href="tel:7333">7333</a> и национальная горячая линия <a href="tel:0800500335">0 800 500 335</a> (<a href="tel:116123">116 123</a> с мобильного), а в другой стране — локальная служба экстренной помощи.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. КАК ПРОХОДИТ ПЕРВАЯ ВСТРЕЧА -->
+    <section class="section section--tinted" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Без неловкости и страха</p>
+          <h2 class="section-title">Как проходит <em>наша встреча</em></h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-card__num">01</span>
+            <h3>Короткое сообщение</h3>
+            <p>Ты оставляешь заявку ниже или пишешь мне в Telegram. Не нужно сочинять «правильный» текст — достаточно пары фраз.</p>
+          </article>
+
+          <article class="step-card reveal reveal--delay-1">
+            <span class="step-card__num">02</span>
+            <h3>Удобное время</h3>
+            <p>Мы выбираем день и формат: короткое бесплатное знакомство на 15 минут или сразу полноценную сессию 50 минут.</p>
+          </article>
+
+          <article class="step-card reveal reveal--delay-2">
+            <span class="step-card__num">03</span>
+            <h3>50 минут для тебя</h3>
+            <p>Созваниваемся с чашкой чая в тихом месте. Можно молчать, сбиваться, смеяться или плакать — любая эмоция уместна.</p>
+          </article>
+
+          <article class="step-card reveal reveal--delay-3">
+            <span class="step-card__num">04</span>
+            <h3>Мягкий финал</h3>
+            <p>Подводим небольшой итог: что стало понятнее и какой бережный шаг хочется сделать дальше. Продолжать ли — решаешь только ты.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ФОРМАТЫ И СТОИМОСТЬ -->
+    <section class="section" id="formats">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Форматы и стоимость</p>
+          <h2 class="section-title">Понятные условия <em>без скрытых деталей</em></h2>
+          <p class="section-lead">
+            Поскольку я студентка и прохожу практику, стоимость встреч остаётся доступной — чтобы поддержка не была роскошью.
+          </p>
+        </div>
+
+        <div id="formats-grid" class="formats-grid">
+          <!-- Генерируется из site-config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ЗАМЕТКИ / МИНИ-ДНЕВНИК -->
+    <section class="section section--tinted" id="journal">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Тёплые заметки</p>
+          <h2 class="section-title">Короткие тексты <em>о том, что волнует</em></h2>
+          <p class="section-lead">
+            Небольшие размышления, которые помогают чуть лучше понять себя — их можно почитать с чаем даже без записи на сессию.
+          </p>
+        </div>
+
+        <div id="journal-grid" class="journal-grid">
+          <!-- Генерируется из app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ЧАСТЫЕ ВОПРОСЫ -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <p class="eyebrow">Частые вопросы</p>
+          <h2 class="section-title">То, о чём <em>стесняются спросить</em></h2>
+          <p class="section-lead">
+            Если здесь нет твоего вопроса — просто напиши мне в Telegram, я спокойно и честно отвечу.
+          </p>
+        </div>
+
+        <div id="faq-list" class="faq-list reveal reveal--delay">
+          <!-- Генерируется из app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. УМНАЯ ЗАПИСЬ НА ВСТРЕЧУ -->
+    <section class="section section--booking" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-info reveal">
+          <p class="eyebrow">Сделать первый шаг</p>
+          <h2 class="section-title">Давай <em>познакомимся</em></h2>
+          <p class="booking-lead">
+            Заполни пару строк — форма сама соберёт аккуратное сообщение, которое можно сразу отправить мне в Telegram или скопировать.
+          </p>
+
+          <div class="booking-promise">
+            <div class="booking-promise__item">
+              <span class="booking-promise__icon" aria-hidden="true">✦</span>
+              <div>
+                <strong>Отвечаю бережно и лично</strong>
+                <p>Обычно в течение дня, с 10:00 до 21:00.</p>
+              </div>
+            </div>
+            <div class="booking-promise__item">
+              <span class="booking-promise__icon" aria-hidden="true">✦</span>
+              <div>
+                <strong>Без предоплаты за знакомство</strong>
+                <p>Первые 15 минут нужны, чтобы спокойно прислушаться к себе.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links" id="social-links">
+            <!-- Заполняется из site-config.js -->
+          </div>
+        </div>
+
+        <form id="booking-form" class="booking-card reveal reveal--delay" novalidate>
+          <div class="form-group">
+            <label for="client-name">Как к тебе обращаться?</label>
+            <input id="client-name" name="name" type="text" placeholder="Например, Маша или Саша" autocomplete="given-name" />
+          </div>
+
+          <div class="form-group">
+            <label for="session-format">Какой формат откликается?</label>
+            <select id="session-format" name="format">
+              <option value="Знакомство-созвон (15 мин, бесплатно)">Знакомство-созвон (15 мин, бесплатно)</option>
+              <option value="Поддерживающая сессия (50 мин)">Поддерживающая сессия (50 мин)</option>
+              <option value="Цикл из 4 встреч">Цикл из 4 встреч</option>
+              <option value="Пока не знаю, помоги выбрать">Пока не знаю, помоги выбрать</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="session-topic">О чём хочется поговорить? <span class="label-hint">(необязательно)</span></label>
+            <textarea id="session-topic" name="topic" rows="3" placeholder="Можно просто в двух словах, или оставить пустым — разберёмся вместе на встрече"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="session-time">Удобные дни / время <span class="label-hint">(необязательно)</span></label>
+            <input id="session-time" name="time" type="text" placeholder="Например, будни вечером после 18:00 или выходные" />
+          </div>
+
+          <div class="message-preview">
+            <span class="message-preview__label">Предпросмотр сообщения в Telegram</span>
+            <p id="message-preview-text"></p>
+          </div>
+
+          <div class="booking-actions">
+            <button id="send-telegram-btn" type="submit" class="btn btn--primary btn--lg">
+              Открыть в Telegram
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+            <button id="copy-message-btn" type="button" class="btn btn--ghost btn--lg">
+              Скопировать текст
+            </button>
+          </div>
+          <p id="booking-feedback" class="booking-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span data-bind="fullName">Даша</span>
+        <span class="footer-sep">·</span>
+        <span class="footer-role">Бережная психологическая практика</span>
+      </div>
+
+      <div class="footer-right">
+        <button id="replay-gift-btn" class="footer-gift-btn" type="button" title="Открыть новогоднее поздравление">
+          ✦ Новогодняя открытка
+        </button>
+        <span class="footer-copy">© <span id="footer-year">2027</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ЧТЕНИЯ ЗАМЕТОК -->
+  <div id="article-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <article class="modal__dialog">
+      <button class="modal__close" type="button" aria-label="Закрыть заметку" data-close-modal>✕</button>
+      <div class="modal__meta">
+        <span id="modal-tag" class="pill pill--sage"></span>
+        <span id="modal-readtime" class="modal__readtime"></span>
+      </div>
+      <h2 id="modal-title" class="modal__title"></h2>
+      <div id="modal-body" class="modal__body"></div>
+      <div class="modal__footer">
+        <p>Если эта заметка отозвалась внутри — мы можем бережно обсудить это на встрече.</p>
+        <button id="modal-book-btn" class="btn btn--primary" type="button">Обсудить на сессии →</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
